@@ -3,244 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Centre d'aide — Pacioli Entreprise</title>
-<meta name="description" content="Guide d'utilisation de Pacioli Entreprise : facturation, trésorerie, stock multi-entrepôts, dépôt de pièces, équipe et rôles.">
+<title>Centre d'aide Neurocompta Entreprise</title>
+<meta name="description" content="Guides pas à pas de Neurocompta Entreprise : ventes, encaissements, achats, stock, TVA, équipe.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --teal-900:#0b3f3b;--teal-800:#0e4f49;--teal-700:#0f5f58;--teal-600:#12736b;--teal-500:#178b81;--teal-400:#3fa79c;
-    --mint:#e2f2ef;--mint-2:#cfe8e3;--ink:#123230;--slate:#4c5f5c;--muted:#6f8a86;--line:#e2ecea;--canvas:#f7faf9;--card:#fff;
-    --bad:#a8392b;--bad-bg:#fbeae7;--warn:#b4702e;--warn-bg:#fdf1e3;--ok:#2f8f6b;--ok-bg:#e5f4ee;
-    --shadow:0 1px 2px rgba(14,79,73,.05),0 10px 26px -14px rgba(14,79,73,.22);
-    --font:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--display:'Poppins',var(--font);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--canvas);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--teal-600);text-decoration:none}
-  .layout{display:flex;min-height:100vh}
-
-  /* Sidebar */
-  .side{width:288px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;
-    background:linear-gradient(170deg,var(--teal-800),var(--teal-900));color:#dff0ee;padding:26px 20px 40px}
-  .brand{display:flex;align-items:center;gap:11px;margin-bottom:4px}
-  .brand svg{width:34px;height:34px;flex-shrink:0}
-  .brand-name{font-family:var(--display);font-weight:700;font-size:19px;color:#fff;letter-spacing:.2px}
-  .brand-sub{font-size:11px;letter-spacing:2px;color:#7fb3ac;margin:2px 0 22px 45px;text-transform:uppercase}
-  .nav-group{margin-bottom:20px}
-  .nav-group h4{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#6ea8a0;margin:0 0 8px 10px;font-weight:600}
-  .nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:#cfe7e3;font-size:14px;font-weight:500;transition:.15s}
-  .nav a .n{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#bfe0da;flex-shrink:0}
-  .nav a:hover{background:rgba(255,255,255,.07);color:#fff}
-  .nav a.active{background:#fff;color:var(--teal-800);font-weight:600}
-  .nav a.active .n{background:var(--mint);color:var(--teal-700)}
-  .side-foot{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#8fbdb6}
-
-  /* Main */
-  .main{flex:1;min-width:0}
-  .wrap{max-width:940px;margin:0 auto;padding:0 40px 90px}
-  .hero{padding:64px 40px 46px;background:radial-gradient(1100px 320px at 15% -10%,rgba(18,115,107,.10),transparent)}
-  .hero .wrap{padding:0}
-  .kicker{color:var(--teal-600);font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
-  h1.title{font-family:var(--display);font-weight:800;font-size:44px;line-height:1.1;margin:8px 0 14px;color:var(--teal-900)}
-  .lead{font-size:18px;color:var(--slate);max-width:640px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .chip{background:var(--mint);color:var(--teal-700);font-weight:600;font-size:13px;padding:6px 13px;border-radius:20px}
-
-  article{scroll-margin-top:20px;padding-top:44px}
-  article h2{font-family:var(--display);font-weight:700;font-size:27px;color:var(--teal-900);margin:0 0 6px;padding-bottom:12px;border-bottom:2px solid var(--line);position:relative}
-  article h2 .num{color:var(--teal-400)}
-  h3{font-family:var(--display);font-weight:600;font-size:18px;color:var(--teal-700);margin:26px 0 8px}
-  p{margin:0 0 14px}
-  .intro{font-size:16.5px;color:var(--slate)}
-  figure{margin:22px 0 6px}
-  figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px}
-  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
-  ol.steps li{position:relative;padding:4px 0 12px 44px;margin:0}
-  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:9px;background:var(--mint);color:var(--teal-700);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
-  ul.dots{padding-left:0;list-style:none;margin:12px 0}
-  ul.dots li{position:relative;padding:2px 0 8px 22px}
-  ul.dots li::before{content:"";position:absolute;left:4px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--teal-500)}
-  .callout{display:flex;gap:12px;background:var(--mint);border-left:4px solid var(--teal-600);border-radius:0 12px 12px 0;padding:14px 16px;margin:18px 0;color:var(--teal-900);font-size:14.5px}
-  .callout .lead-w{font-weight:700;color:var(--teal-700)}
-  .callout.warn{background:var(--warn-bg);border-color:var(--warn);color:#7c4a17}
-  .callout.warn .lead-w{color:var(--warn)}
-  .callout svg{flex-shrink:0;margin-top:1px}
-
-  footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:26px 40px;text-align:center;background:#fff}
-
-  .menu-btn{display:none}
-  @media(max-width:900px){
-    .side{position:fixed;left:0;top:0;transform:translateX(-100%);transition:.25s;z-index:50;box-shadow:0 0 40px rgba(0,0,0,.3)}
-    .side.open{transform:none}
-    .menu-btn{display:inline-flex;position:fixed;top:14px;left:14px;z-index:40;background:var(--teal-700);color:#fff;border:none;border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;box-shadow:var(--shadow);cursor:pointer}
-    .hero{padding:70px 22px 34px}.wrap{padding:0 22px 70px}h1.title{font-size:34px}
-    .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:45}.scrim.open{display:block}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<button class="menu-btn" id="menuBtn" aria-label="Menu">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-</button>
-<div class="scrim" id="scrim"></div>
-<div class="layout">
-  <aside class="side" id="side">
-    <div class="brand">
-      <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="3.4" fill="#fff"/><circle cx="9" cy="12" r="2.4" fill="#8fd3ca"/><circle cx="31" cy="12" r="2.4" fill="#8fd3ca"/><circle cx="9" cy="28" r="2.4" fill="#8fd3ca"/><circle cx="31" cy="28" r="2.4" fill="#8fd3ca"/><g stroke="#5fbdb2" stroke-width="1.5"><line x1="11" y1="13" x2="18" y2="18.5"/><line x1="29" y1="13" x2="22" y2="18.5"/><line x1="11" y1="27" x2="18" y2="21.5"/><line x1="29" y1="27" x2="22" y2="21.5"/></g></svg>
-      <div class="brand-name">Neurocompta</div>
-    </div>
-    <div class="brand-sub">Centre d'aide</div>
-    <nav class="nav">
-      <div class="nav-group">
-        <h4>Prise en main</h4>
-        <a href="#tableau-de-bord"><span class="n">1</span>Tableau de bord</a>
-      </div>
-      <div class="nav-group">
-        <h4>Ventes</h4>
-        <a href="#facturation"><span class="n">2</span>Créer une facture</a>
-        <a href="#encaissement"><span class="n">3</span>Encaisser une facture</a>
-        <a href="#relances"><span class="n">4</span>Relancer les impayés</a>
-      </div>
-      <div class="nav-group">
-        <h4>Stock &amp; comptabilité</h4>
-        <a href="#stock"><span class="n">5</span>Stock multi-entrepôts</a>
-        <a href="#pieces"><span class="n">6</span>Dépôt de pièces</a>
-      </div>
-      <div class="nav-group">
-        <h4>Administration</h4>
-        <a href="#utilisateurs"><span class="n">7</span>Utilisateurs &amp; rôles</a>
-        <a href="#parametres"><span class="n">8</span>Personnaliser</a>
-        <a href="#tva"><span class="n">9</span>TVA &amp; créances</a>
-      </div>
-    </nav>
-    <div class="side-foot">Pacioli Entreprise<br>Guide d'utilisation</div>
-  </aside>
-
-  <main class="main">
-    <header class="hero">
-      <div class="wrap">
-        <div class="kicker">Pacioli Entreprise</div>
-        <h1 class="title">Centre d'aide</h1>
-        <p class="lead">Tout pour prendre en main votre espace : facturation, trésorerie, stock multi-entrepôts, dépôt de pièces et gestion de l'équipe.</p>
-        <div class="chips">
-          <span class="chip">Facturation</span><span class="chip">Trésorerie</span><span class="chip">Stock</span>
-          <span class="chip">Comptabilité</span><span class="chip">Équipe &amp; rôles</span>
-        </div>
-      </div>
-    </header>
-
-    <div class="wrap">
-      <!-- ARTICLES injectés ci-dessous -->
-      <article id="tableau-de-bord"><h2><span class="num">1.</span> Tableau de bord</h2><p class="intro">Le tableau de bord est votre vue d'ensemble : chiffre d'affaires, encaissements, en-cours, retards et devis en jeu. Les montants s'affichent au choix hors taxe ou TTC grâce au sélecteur en haut à droite.</p>
-<figure><img loading="lazy" src="img/dashboard.png" alt="Le tableau de bord et ses indicateurs"><figcaption>Le tableau de bord et ses indicateurs</figcaption></figure>
-<h3>Ce que vous y trouvez</h3>
-<ul class="dots">
-<li><b>Cinq indicateurs clés</b> : facturé, encaissé, en attente de règlement, en retard et devis en cours.</li>
-<li><b>La courbe de chiffre d'affaires</b> sur les 6 derniers mois.</li>
-<li><b>Les factures à relancer</b>, le top clients et le taux de recouvrement.</li>
-</ul>
-<div class="callout"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><div><span class="lead-w">Astuce —</span> Cliquez sur une facture à relancer ou sur un article en alerte de stock pour aller directement à l'écran concerné.</div></div></article>
-<article id="facturation"><h2><span class="num">2.</span> Créer et envoyer une facture</h2><p class="intro">La facturation regroupe, en sous-onglets, vos devis, factures, avoirs et factures récurrentes. La création est identique pour les trois types de pièces.</p>
-<figure><img loading="lazy" src="img/facturation.png" alt="La liste des factures"><figcaption>La liste des factures</figcaption></figure>
-<h3>Créer une pièce</h3>
-<ol class="steps">
-<li>Ouvrez <b>Facturation</b> dans le menu, puis le sous-onglet voulu (Devis, Factures, Avoirs).</li>
-<li>Cliquez sur <b>Nouveau</b> et choisissez le client. Le numéro est attribué automatiquement, dans l'ordre.</li>
-<li>Ajoutez les lignes (article du catalogue ou saisie libre) : quantité, prix, remise et TVA.</li>
-<li>Enregistrez en <b>brouillon</b>, puis passez la pièce en <b>Validé</b> une fois prête.</li>
-</ol>
-<h3>Aperçu et envoi</h3>
-<p>Le bouton Aperçu ouvre le rendu exact du document. De là, vous pouvez l'imprimer, télécharger le PDF ou l'envoyer par e-mail.</p>
-<figure><img loading="lazy" src="img/apercu-facture.png" alt="L'aperçu d'une facture, identique au PDF"><figcaption>L'aperçu d'une facture, identique au PDF</figcaption></figure>
-<div class="callout warn"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><span class="lead-w">Bon à savoir —</span> Une facture validée devient immuable (conformité facturation électronique) : pour la corriger, émettez un avoir rattaché. Un devis accepté se transforme en facture en un clic.</div></div></article>
-<article id="encaissement"><h2><span class="num">3.</span> Encaisser une facture</h2><p class="intro">Pacioli gère les paiements partiels. Chaque facture émise dispose d'une fenêtre d'encaissements où vous enregistrez les règlements au fil de l'eau.</p>
-<figure><img loading="lazy" src="img/paiements.png" alt="La fenêtre d'encaissements"><figcaption>La fenêtre d'encaissements</figcaption></figure>
-<ol class="steps">
-<li>Sur une facture, cliquez sur l'icône <b>Paiements / encaissements</b>.</li>
-<li>Saisissez la date, le mode (virement, chèque, espèces…), le montant et une note éventuelle, puis <b>Ajouter</b>.</li>
-<li>Le récapitulatif <b>Dû / Réglé / Reste dû</b> se met à jour. Le bouton <b>Solder la facture</b> enregistre le reliquat d'un coup.</li>
-</ol>
-<ul class="dots">
-<li><b>Le statut évolue seul</b> : « Paiement en cours » dès le premier acompte, « Payé » quand le reste atteint zéro.</li>
-<li><b>Colonne « Reste à payer »</b> dans la liste, et report automatique sur le tableau de bord, la balance âgée et les relances.</li>
-</ul></article>
-<article id="relances"><h2><span class="num">4.</span> Relancer les impayés</h2><p class="intro">L'écran Relances impayés liste les factures échues et propose un niveau de relance selon l'ancienneté du retard, modifiable avant l'envoi.</p>
-<figure><img loading="lazy" src="img/relances.png" alt="Les relances impayés"><figcaption>Les relances impayés</figcaption></figure>
-<ol class="steps">
-<li>Ouvrez <b>Relances impayés</b>. Les factures en retard apparaissent avec le retard en jours et le montant restant.</li>
-<li>Ajustez le niveau proposé si besoin (rappel courtois, relance ferme…).</li>
-<li>Cliquez sur <b>Relancer</b> : le message pré-rempli s'ouvre, prêt à partir. L'envoi est journalisé sur la facture.</li>
-</ol>
-<div class="callout"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><div><span class="lead-w">Astuce —</span> Les modèles de relance (objet, message, seuils de déclenchement) se personnalisent dans Paramètres › Relances.</div></div></article>
-<article id="stock"><h2><span class="num">5.</span> Piloter le stock multi-entrepôts</h2><p class="intro">Le module Stock suit vos articles par entrepôt, avec valorisation (standard, FIFO, LIFO), seuils d'alerte et journal complet des mouvements.</p>
-<figure><img loading="lazy" src="img/stock-etat.png" alt="L'état du stock par article et par entrepôt"><figcaption>L'état du stock par article et par entrepôt</figcaption></figure>
-<h3>Entrepôts et responsables</h3>
-<p>Dans l'onglet Entrepôts, créez vos sites et désignez un responsable pour chacun. Le responsable (et les administrateurs) gère les mouvements de son entrepôt et valide les transferts sortants.</p>
-<figure><img loading="lazy" src="img/stock-entrepots.png" alt="La gestion des entrepôts et de leurs responsables"><figcaption>La gestion des entrepôts et de leurs responsables</figcaption></figure>
-<h3>Transferts entre entrepôts</h3>
-<p>Un transfert déplace du stock sans changer le total. Entre deux entrepôts à responsables différents, il passe par une demande soumise à validation.</p>
-<figure><img loading="lazy" src="img/stock-transferts.png" alt="Le suivi des demandes de transfert"><figcaption>Le suivi des demandes de transfert</figcaption></figure>
-<ol class="steps">
-<li>Le demandeur crée une <b>demande de transfert</b> (motif obligatoire).</li>
-<li>Le responsable de l'entrepôt source <b>accepte</b> (la marchandise passe « en transit ») ou <b>refuse</b> avec motif.</li>
-<li>Le demandeur <b>réceptionne</b> : le stock entre à destination. Tout est tracé dans l'historique.</li>
-</ol>
-<div class="callout warn"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><span class="lead-w">Bon à savoir —</span> Une instance mono-entrepôt fonctionne sans rien voir de tout cela : entrepôts, transferts et responsables n'apparaissent qu'à partir de deux sites actifs.</div></div></article>
-<article id="pieces"><h2><span class="num">6.</span> Déposer les pièces comptables</h2><p class="intro">Le Dépôt de pièces permet à vos équipes de transmettre factures d'achat, notes de frais (PDF ou photo) et relevés bancaires (PDF), destinés au traitement par Pacioli Comptabilité.</p>
-<figure><img loading="lazy" src="img/inbox.png" alt="Le dépôt de pièces comptables"><figcaption>Le dépôt de pièces comptables</figcaption></figure>
-<ol class="steps">
-<li>Ouvrez <b>Dépôt de pièces</b> dans le menu Comptabilité.</li>
-<li>Cliquez sur le <b>type de pièce</b> (facture d'achat, note de frais, relevé bancaire) : le sélecteur de fichiers s'ouvre.</li>
-<li>Choisissez un ou plusieurs fichiers. Chaque pièce apparaît dans la liste, ouvrable, téléchargeable et commentable.</li>
-</ol>
-<div class="callout warn"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><span class="lead-w">Bon à savoir —</span> Les relevés bancaires n'acceptent que le PDF ; les achats et notes de frais acceptent aussi les images. Taille maximale : 15 Mo par fichier.</div></div></article>
-<article id="utilisateurs"><h2><span class="num">7.</span> Utilisateurs et rôles</h2><p class="intro">Invitez votre équipe et attribuez à chacun un rôle. Au-delà d'« Administrateur » (tous les droits) et « Utilisateur », vous créez des rôles personnalisés avec une permission fine, onglet par onglet.</p>
-<figure><img loading="lazy" src="img/team-users.png" alt="La liste des utilisateurs et leurs rôles"><figcaption>La liste des utilisateurs et leurs rôles</figcaption></figure>
-<h3>Créer un rôle personnalisé</h3>
-<p>Dans l'onglet Rôles, la matrice couvre toute l'application. Pour chaque onglet, choisissez le niveau : Aucun (masqué), Consultation (lecture et exports) ou Gestion (création, modification, suppression).</p>
-<figure><img loading="lazy" src="img/role-matrice.png" alt="La matrice de permissions d'un rôle personnalisé"><figcaption>La matrice de permissions d'un rôle personnalisé</figcaption></figure>
-<ul class="dots">
-<li><b>Affectation</b> : le rôle se choisit dans la fiche de l'utilisateur, dès l'invitation.</li>
-<li><b>Prénom et nom</b> sont saisis séparément ; l'e-mail sert d'identifiant de connexion.</li>
-</ul>
-<div class="callout"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><div><span class="lead-w">Astuce —</span> Un utilisateur en « Consultation » voit les données et les exports, mais tous les boutons de création et de modification disparaissent de son écran.</div></div></article>
-<article id="parametres"><h2><span class="num">8.</span> Personnaliser vos documents</h2><p class="intro">Les Paramètres regroupent, par sections, l'identité de l'entreprise, la devise et la numérotation, la mise en forme des documents, les e-mails et les relances. L'aperçu en direct montre le rendu immédiat de vos réglages.</p>
-<figure><img loading="lazy" src="img/parametres.png" alt="Les paramètres et l'aperçu en direct"><figcaption>Les paramètres et l'aperçu en direct</figcaption></figure>
-<ul class="dots">
-<li><b>Identité</b> : logo, coordonnées, contact, identifiants légaux (ICE, RC, IF, patente), coordonnées bancaires (RIB, BIC).</li>
-<li><b>Documents</b> : couleurs, conditions et mode de règlement, mentions légales, pied de page.</li>
-<li><b>Numérotation</b> : préfixes des factures, devis et avoirs.</li>
-</ul>
-<div class="callout"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><div><span class="lead-w">Astuce —</span> Le bouton Enregistrer reste visible en haut à droite quelle que soit la section : plus besoin de dérouler la page.</div></div></article>
-<article id="tva"><h2><span class="num">9.</span> TVA et créances</h2><p class="intro">Deux écrans de trésorerie &amp; fiscalité vous aident à piloter : le Rapport TVA et la Balance âgée.</p>
-<h3>Rapport TVA</h3>
-<p>La TVA collectée est ventilée par taux sur la période choisie, selon le régime (encaissement ou débit), avec l'échéance de dépôt et un export prêt pour la déclaration.</p>
-<figure><img loading="lazy" src="img/tva.png" alt="Le rapport TVA"><figcaption>Le rapport TVA</figcaption></figure>
-<h3>Balance âgée</h3>
-<p>La balance âgée ventile vos créances clients par ancienneté d'échéance (non échu, 1–30 j, 31–60 j, 61–90 j, +90 j), en synthèse ou en détail, exportable en Excel.</p>
-<figure><img loading="lazy" src="img/balance-agee.png" alt="La balance âgée des créances"><figcaption>La balance âgée des créances</figcaption></figure>
-<div class="callout warn"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><span class="lead-w">Bon à savoir —</span> Les montants en devises étrangères sont convertis dans votre devise de base au taux de change de chaque document.</div></div></article>
-    </div>
-    <footer class="site">Pacioli Entreprise — Centre d'aide · L'application enregistre vos modifications automatiquement.</footer>
-  </main>
-</div>
-
-<script>
-  // menu mobile
-  const side=document.getElementById('side'),scrim=document.getElementById('scrim');
-  document.getElementById('menuBtn').onclick=()=>{side.classList.toggle('open');scrim.classList.toggle('open')};
-  scrim.onclick=()=>{side.classList.remove('open');scrim.classList.remove('open')};
-  document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{side.classList.remove('open');scrim.classList.remove('open')}));
-  // scrollspy : section active = dernière dont le haut est passé la ligne de lecture
-  const links=[...document.querySelectorAll('.nav a')];
-  const secs=[...document.querySelectorAll('article')];
-  function spy(){const y=window.scrollY+140;let cur=secs[0];for(const s of secs){if(s.offsetTop<=y)cur=s;}
-    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur.id));}
-  window.addEventListener('scroll',spy,{passive:true});window.addEventListener('resize',spy);spy();
-</script>
+<body class="home">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="bar"><button class="burger" aria-expanded="false" aria-controls="menu">Sommaire</button><a href="index.html">Centre d'aide</a></header>
+<nav class="side" id="menu" aria-label="Sommaire">
+<a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#12736b"/><circle cx="20" cy="20" r="3.4" fill="#fff"/><g fill="#8fd3ca"><circle cx="9" cy="12" r="2.4"/><circle cx="31" cy="12" r="2.4"/><circle cx="9" cy="28" r="2.4"/><circle cx="31" cy="28" r="2.4"/></g><path stroke="#8fd3ca" stroke-width="1.5" d="M11 13l7 5.5M29 13l-7 5.5M11 27l7-5.5M29 27l-7-5.5"/></svg><span>Neurocompta<small>Centre d'aide</small></span></a>
+<div class="search"><input type="search" placeholder="Rechercher…" aria-label="Rechercher dans l'aide" autocomplete="off"><div class="results" hidden></div></div>
+<div class="group"><h4>Démarrer</h4><a href="premiers-pas.html">Premiers pas</a><a href="a-faire.html">Votre journée avec « À faire »</a><a href="configurer.html">Régler votre entreprise</a><a href="clients.html">Vos clients</a><a href="produits.html">Produits et services</a></div><div class="group"><h4>Vendre</h4><a href="parcours-vente.html">Du devis à la facture</a><a href="prospects.html">Prospects, contacts et activités</a><a href="pipeline.html">Le pipeline des affaires</a><a href="devis.html">Faire un devis</a><a href="commandes-livraisons.html">Commandes et livraisons</a><a href="factures.html">Faire une facture</a><a href="avoirs.html">Faire un avoir</a><a href="recurrentes.html">Factures récurrentes</a><a href="envoyer.html">Envoyer par e-mail ou WhatsApp</a></div><div class="group"><h4>Être payé</h4><a href="encaissements.html">Enregistrer un paiement</a><a href="relances.html">Relancer les impayés</a><a href="balance-agee.html">La balance âgée</a></div><div class="group"><h4>Acheter</h4><a href="demandes-achat.html">Demander un achat et l'approuver</a><a href="commandes-receptions.html">Commander et réceptionner</a><a href="factures-achat.html">Factures d'achat et règlements</a><a href="fournisseurs.html">Suivre vos fournisseurs</a></div><div class="group"><h4>Stock</h4><a href="stock.html">Suivre votre stock</a><a href="entrepots.html">Entrepôts et transferts</a></div><div class="group"><h4>Comptabilité</h4><a href="pieces.html">Déposer vos pièces comptables</a><a href="tva.html">Préparer la TVA</a></div><div class="group"><h4>Gérer</h4><a href="utilisateurs.html">Utilisateurs et rôles</a><a href="securite.html">Protéger votre compte</a><a href="journal-donnees.html">Journal et export de vos données</a><a href="telephone.html">Sur votre téléphone</a><a href="lexique.html">Lexique</a></div>
+</nav>
+<main id="contenu">
+<section class="hero"><h1>Comment pouvons-nous vous aider ?</h1>
+<p>Des guides courts, pas à pas, avec les écrans de l'application.</p>
+<div class="search big"><input type="search" placeholder="Ex. : corriger une facture" aria-label="Rechercher dans l'aide" autocomplete="off"><div class="results" hidden></div></div></section>
+<section class="quick"><h2>Les plus utiles</h2><div><a href="premiers-pas.html">Je débute</a><a href="factures.html">Faire une facture</a><a href="avoirs.html">Corriger une facture validée</a><a href="encaissements.html">Enregistrer un paiement</a><a href="relances.html">Relancer un client</a><a href="utilisateurs.html">Inviter un collègue</a></div></section>
+<section class="topics"><div class="topic"><h2>Démarrer</h2><p>Prendre en main l'application</p><ul><li><a href="premiers-pas.html">Premiers pas</a></li><li><a href="a-faire.html">Votre journée avec « À faire »</a></li><li><a href="configurer.html">Régler votre entreprise</a></li><li><a href="clients.html">Vos clients</a></li><li><a href="produits.html">Produits et services</a></li></ul></div><div class="topic"><h2>Vendre</h2><p>Du premier contact à la facture</p><ul><li><a href="parcours-vente.html">Du devis à la facture</a></li><li><a href="prospects.html">Prospects, contacts et activités</a></li><li><a href="pipeline.html">Le pipeline des affaires</a></li><li><a href="devis.html">Faire un devis</a></li><li><a href="commandes-livraisons.html">Commandes et livraisons</a></li><li><a href="factures.html">Faire une facture</a></li><li><a href="avoirs.html">Faire un avoir</a></li><li><a href="recurrentes.html">Factures récurrentes</a></li><li><a href="envoyer.html">Envoyer par e-mail ou WhatsApp</a></li></ul></div><div class="topic"><h2>Être payé</h2><p>Encaisser et relancer</p><ul><li><a href="encaissements.html">Enregistrer un paiement</a></li><li><a href="relances.html">Relancer les impayés</a></li><li><a href="balance-agee.html">La balance âgée</a></li></ul></div><div class="topic"><h2>Acheter</h2><p>De la demande au règlement</p><ul><li><a href="demandes-achat.html">Demander un achat et l'approuver</a></li><li><a href="commandes-receptions.html">Commander et réceptionner</a></li><li><a href="factures-achat.html">Factures d'achat et règlements</a></li><li><a href="fournisseurs.html">Suivre vos fournisseurs</a></li></ul></div><div class="topic"><h2>Stock</h2><p>Quantités, entrepôts, transferts</p><ul><li><a href="stock.html">Suivre votre stock</a></li><li><a href="entrepots.html">Entrepôts et transferts</a></li></ul></div><div class="topic"><h2>Comptabilité</h2><p>Pièces et TVA</p><ul><li><a href="pieces.html">Déposer vos pièces comptables</a></li><li><a href="tva.html">Préparer la TVA</a></li></ul></div><div class="topic"><h2>Gérer</h2><p>Équipe, sécurité, données</p><ul><li><a href="utilisateurs.html">Utilisateurs et rôles</a></li><li><a href="securite.html">Protéger votre compte</a></li><li><a href="journal-donnees.html">Journal et export de vos données</a></li><li><a href="telephone.html">Sur votre téléphone</a></li><li><a href="lexique.html">Lexique</a></li></ul></div></section>
+<script>(function(){var m={"tableau-de-bord":"a-faire","facturation":"factures","encaissement":"encaissements","relances":"relances","stock":"stock","pieces":"pieces","utilisateurs":"utilisateurs","parametres":"configurer","tva":"tva"},k=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(m,k))location.replace(m[k]+".html")})()</script>
+<footer>Neurocompta Entreprise · Centre d'aide. Les captures montrent une entreprise fictive.</footer>
+</main>
+<script src="recherche.js" defer></script>
+<script src="aide.js" defer></script>
 </body>
 </html>
