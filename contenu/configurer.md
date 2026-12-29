@@ -43,5 +43,5 @@ Les autres rubriques sont expliquées avec leur sujet : [Relances](relances), [W
 ? J'ai changé mon adresse, mes anciennes factures aussi ?
 Non, et c'est voulu : une facture validée garde les informations du jour de son émission. Les nouvelles porteront la nouvelle adresse.
 ? Je n'arrive pas à enregistrer
-Il faut le droit de gestion sur les paramètres. Demandez à votre administrateur.
+Il faut le droit **Modifier les réglages**. Demandez à [votre administrateur](utilisateurs).
 

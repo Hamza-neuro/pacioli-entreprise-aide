@@ -39,6 +39,8 @@ Cliquez sur le numéro de la facture : l'aperçu s'ouvre, avec [[Imprimer]], [[E
 ## Questions fréquentes
 ? Pourquoi ma facture s'appelle-t-elle « Brouillon 1 » ?
 Le numéro officiel n'est donné qu'à la validation, pour que la série reste continue.
+? Je ne peux pas valider ma facture
+Votre rôle permet de la préparer, pas de l'émettre. Enregistrez le brouillon : une personne qui a le droit **Valider** le relira. Voir [les droits](utilisateurs).
 ? La date est refusée
 Une facture ne peut pas être datée dans le futur, ni dans une [période clôturée](tva).
 ? Comment refaire la même facture ?
