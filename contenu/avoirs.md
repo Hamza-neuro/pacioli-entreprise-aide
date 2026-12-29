@@ -6,7 +6,7 @@ Un **avoir** est une facture en négatif. Il réduit ce que le client vous doit,
 
 !petit avoir | L'avoir reprend les lignes de la facture choisie
 
-1. Allez dans **Ventes → Avoirs** et cliquez sur [[Nouvel avoir]]. Choisissez la **facture d'origine** (repère 1) : client et lignes se remplissent.
+1. Allez dans **Ventes → Avoirs** et cliquez sur [[Nouvel avoir]]. Choisissez la **facture d'origine** : client et lignes se remplissent.
 2. Ne gardez que ce que vous corrigez : supprimez une ligne, baissez une quantité ou un prix.
 3. Réglez la case **Marchandise retournée** : cochée, les articles reviennent en stock ; décochée, c'est un simple geste commercial.
 4. Passez le statut à **validé** et cliquez sur [[Enregistrer]].

@@ -8,10 +8,10 @@ C'est la première chose que vous voyez. Chaque ligne dit combien d'éléments v
 !image accueil | L'accueil : à gauche ce qui vous attend, à droite vos chiffres et les prochaines échéances
 
 1. Commencez par le haut : les lignes **rouges** sont les plus urgentes (argent en retard, délais dépassés).
-2. Cliquez sur l'action à droite ([[Relancer]], [[Livrer]], [[Facturer]]…) : vous arrivez sur l'écran, déjà filtré.
+2. Cliquez sur l'action à droite ([[Relancer]], [[Livrer]], [[Créer une facture]]…) : vous arrivez sur l'écran, déjà filtré.
 3. Traitez. La ligne disparaît d'elle-même quand il n'y a plus rien à faire.
 
-> Exemple : « 3 Factures à relancer » → [[Relancer]] ouvre les trois factures échues, avec le message déjà rédigé.
+> Exemple : « 3 Factures à relancer » → [[Relancer]] ouvre les trois factures en retard, avec le message déjà rédigé.
 
 > Bon à savoir : la liste s'adapte à vos droits. Un magasinier voit les livraisons, pas les impayés.
 

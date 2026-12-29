@@ -23,7 +23,7 @@ Le responsable voit la demande dans sa liste **À faire**. Il clique sur [[Exami
 1. [[Refuser]] demande un motif, que le demandeur pourra lire.
 2. [[Approuver]] permet de passer la commande.
 
-La demande approuvée affiche ensuite [[Commander]] : la commande est préremplie.
+La demande approuvée affiche ensuite [[Commander]] dans la liste : la commande est préremplie.
 
 !image demandes | Le statut de chaque demande
 

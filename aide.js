@@ -1,4 +1,4 @@
-/* Recherche, sommaire sur téléphone, agrandissement des captures. */
+/* Recherche, progression dans les leçons, sommaire sur téléphone, agrandissement des captures. */
 (() => {
   const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, " ");
   const STOP = new Set("un une le la les l de des du d et ou a au aux en je mon ma mes comment faire pour sur dans est ce que qui ne pas n mes son sa ses puis veux".split(" "));
@@ -24,7 +24,7 @@
         if (k >= 0 && !anchor && !has(x.t, w)) anchor = x.a.h[k][0];
         score += s * rare;
       }
-      return { a: x.a, anchor, found, score };
+      return { a: x.a, anchor, found, score: score * (x.a.k ? 1.15 : 1) };
     }).filter((r) => r.found === words.length || (r.found && r.score >= 20))
       .sort((p, q2) => q2.found - p.found || q2.score - p.score).slice(0, 7);
   }
@@ -45,7 +45,7 @@
       for (const r of found) {
         const link = document.createElement("a"), b = document.createElement("b"), s = document.createElement("span");
         link.href = r.a.u + (r.anchor ? "#" + r.anchor : "");
-        b.textContent = r.a.t;
+        b.textContent = (r.a.k ? "Leçon : " : "") + r.a.t;
         s.textContent = r.anchor ? r.a.h.find((h) => h[0] === r.anchor)[1] : r.a.l;
         link.append(b, s);
         list.append(link);
@@ -68,6 +68,54 @@
   burger.addEventListener("click", () => menu(!document.body.classList.contains("open")));
   document.querySelector(".side").addEventListener("click", (e) => { if (e.target.closest("a")) menu(false); });
   document.querySelector(".side [aria-current]")?.scrollIntoView({ block: "center" });
+
+  /* Progression : gardée sur cet appareil seulement. */
+  const KEY = "aide-lecons";
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* stockage refusé : la progression dure le temps de la page */ }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch { /* idem */ } };
+  const plural = (n) => `${n} étape${n > 1 ? "s" : ""}`;
+
+  const bar = document.querySelector(".avance");
+  if (bar) {
+    const slug = bar.dataset.lecon, total = Number(bar.dataset.total), steps = [...document.querySelectorAll(".etape")];
+    const ok = new Set((done[slug] || []).filter((n) => n < total));
+    const paint = () => {
+      steps.forEach((e, i) => {
+        const b = e.querySelector(".fait"), on = ok.has(i);
+        e.classList.toggle("ok", on);
+        b.setAttribute("aria-pressed", String(on));
+        b.textContent = on ? "Fait" : "C'est fait";
+      });
+      bar.querySelector(".compte").textContent = ok.size === total ? "Leçon terminée" : `${plural(ok.size)} sur ${total}`;
+      bar.querySelector("i").style.width = `${(100 * ok.size) / total}%`;
+    };
+    steps.forEach((e, i) => e.querySelector(".fait").addEventListener("click", () => {
+      if (ok.has(i)) ok.delete(i); else { ok.add(i); (steps[i + 1] || document.querySelector("#quiz")).scrollIntoView(); }
+      done[slug] = [...ok];
+      keep(); paint(); side();
+    }));
+    paint();
+    const answers = [...document.querySelectorAll(".quiz button")];
+    answers.forEach((b) => b.addEventListener("click", () => {
+      answers.forEach((x) => { x.className = ""; });
+      b.className = "ok" in b.dataset ? "juste" : "faux";
+      document.querySelector(".quiz [role=status]").textContent = b.dataset.r;
+    }));
+  }
+
+  /* Accueil : où reprendre. Sommaire : une coche sur les leçons finies. */
+  const path = [...document.querySelectorAll(".parcours a")].map((a) => ({ a, n: (done[a.dataset.lecon] || []).length, total: Number(a.dataset.total) }));
+  const finished = path.filter((x) => x.n >= x.total).length, next = path.find((x) => x.n < x.total);
+  path.forEach((x) => {
+    x.a.classList.toggle("ok", x.n >= x.total);
+    x.a.classList.toggle("ici", x === next);
+    x.a.querySelector("em").textContent = x.n >= x.total ? "Terminée" : x === next ? (x.n ? "Reprendre" : "Commencer") : x.n ? `${x.n} sur ${x.total}` : plural(x.total);
+  });
+  if (finished) document.querySelector(".bilan").textContent = next ? `${finished} leçon${finished > 1 ? "s terminées" : " terminée"} sur ${path.length}. Continuez avec « ${next.a.querySelector("b").textContent} ».` : "Bravo, vous avez terminé toutes les leçons.";
+  const TOTAL = Object.fromEntries((window.AIDE || []).filter((x) => x.k).map((x) => [x.u.slice(0, -5), x.h.length]));
+  function side() { document.querySelectorAll(".side [data-lecon]").forEach((a) => a.classList.toggle("ok", (done[a.dataset.lecon] || []).length >= TOTAL[a.dataset.lecon])); }
+  side();
 
   const viewer = document.createElement("dialog");
   viewer.className = "viewer";

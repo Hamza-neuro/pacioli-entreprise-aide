@@ -2,7 +2,7 @@
 > Le bon message au bon moment, sans rien rédiger.
 mots: relancer client ne paie pas mauvais payeur impayé retard rappel mise en demeure échéance recouvrement
 
-Allez dans **Encaissements → Relances**. L'écran réunit les factures échues et propose un niveau de relance selon le retard.
+Ouvrez **Relances** dans le menu. À gauche, vos clients en retard ; à droite, vos [fournisseurs](fournisseurs) en retard de livraison ou de facture.
 
 !image relances | Trois factures à relancer
 
@@ -19,7 +19,7 @@ Allez dans **Encaissements → Relances**. L'écran réunit les factures échues
 
 1. Relisez le message et modifiez-le si besoin.
 2. Envoyez-le par e-mail ou par WhatsApp ([les deux façons](envoyer)).
-3. La date apparaît dans **Dernière relance**, et la facture quitte la liste jusqu'au niveau suivant.
+3. La date de la relance s'inscrit sous la facture, qui quitte **À relancer** jusqu'au niveau suivant.
 
 > Bon à savoir : rien ne part sans vous. L'application propose, vous décidez.
 
@@ -32,7 +32,7 @@ Dans **Réglages → Paramètres → Relances**, réglez pour chaque niveau le n
 
 ## Questions fréquentes
 ? Où voir les relances déjà faites ?
-Cliquez sur [[Tout l'historique]].
+Cliquez sur **Tous les retards** : la date de la dernière relance est écrite sous chaque facture. [[Renvoyer]] permet d'insister.
 ? Une facture payée apparaît encore
 Son paiement n'est pas enregistré. Faites-le depuis [Factures](encaissements) : elle disparaît aussitôt.
 

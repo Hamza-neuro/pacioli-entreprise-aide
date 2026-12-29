@@ -6,7 +6,7 @@ mots: proposition offre validité accepté refusé expiré relancer
 
 1. [[Nouveau devis]] pour commencer.
 2. Sur un devis accepté, [[Commande]] crée la commande client.
-3. [[Facturer]] crée directement la facture.
+3. [[Créer une facture]] crée directement la facture.
 
 ## Rédiger le devis
 !petit devis-edition | Un devis de deux lignes

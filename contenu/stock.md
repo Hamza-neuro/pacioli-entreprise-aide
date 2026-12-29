@@ -1,4 +1,4 @@
-# Suivre votre stock
+# Le stock en détail
 > Ce qu'il vous reste, ce que cela vaut, et quand recommander.
 mots: inventaire ajustement mouvement alerte seuil réapprovisionner valorisation historique
 

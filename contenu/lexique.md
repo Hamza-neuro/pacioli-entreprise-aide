@@ -7,7 +7,9 @@ mots: définition vocabulaire glossaire bl ttc ht ice
 | **Avoir** | Une facture en négatif, qui corrige ou annule une facture validée. |
 | **Balance âgée** | Le tableau des sommes dues, rangées par ancienneté du retard. |
 | **BL** | Bon de livraison : le document qui accompagne la marchandise. |
+| **BR** | Bon de réception : ce que vous avez reçu d'un fournisseur. |
 | **Brouillon** | Une pièce en préparation. Elle ne compte nulle part. |
+| **Caisse** | L'argent liquide de l'entreprise, et le journal de ses mouvements. |
 | **Échéance** | La date limite de paiement. |
 | **HT / TTC** | Hors taxe / toutes taxes comprises, c'est-à-dire avec la TVA. |
 | **ICE** | Identifiant commun de l'entreprise, au Maroc. |

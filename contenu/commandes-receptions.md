@@ -11,7 +11,7 @@ mots: bon de commande fournisseur réception bl livraison partielle stock entré
 !image commandes-achat | Le repère montre une commande livrée en partie
 
 ## Réceptionner la marchandise
-Quand le camion arrive, cliquez sur [[Réceptionner]] en face de la commande.
+Quand le camion arrive, cliquez sur [[Réceptionner]] en face de la commande. Cela crée un **bon de réception (BR)**.
 
 !petit reception | Comptez, saisissez, validez
 

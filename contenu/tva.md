@@ -12,7 +12,7 @@ mots: déclaration simpl encaissement débit collectée déductible clôture pé
 ## Lire le résultat
 **TVA à payer = TVA collectée sur vos ventes − TVA déductible sur vos achats − crédit reporté.**
 
-> Exemple : 57 200 DH collectés, 1 666,67 DH déductibles : il reste 55 533,33 DH à payer.
+> Exemple : 27 600 DH collectés, 2 400 DH déductibles : il reste 25 200 DH à payer.
 
 S'il vous restait un crédit de la période précédente, saisissez-le dans **Crédit de TVA reporté**.
 
@@ -21,7 +21,7 @@ S'il vous restait un crédit de la période précédente, saisissez-le dans **Cr
 ## Clôturer la période
 Une fois la TVA déclarée, empêchez toute modification.
 
-!image reglages-numerotation | Réglages → Paramètres → Devise & numérotation
+!petit cloture | Réglages → Paramètres → Devise & numérotation
 
 1. Dans **Clôture de période**, indiquez le dernier jour déclaré.
 2. Cliquez sur [[Enregistrer]].

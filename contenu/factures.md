@@ -18,7 +18,7 @@ mots: facturer facturation valider brouillon numéro figée pdf imprimer dupliqu
 3. Choisissez le **statut** : *brouillon* pour y revenir plus tard, *validé* pour l'émettre.
 4. Cliquez sur [[Enregistrer]].
 
-> Astuce : la facture vient d'un devis, d'une commande ou d'une livraison ? Partez de cette pièce et cliquez sur [[Facturer]] : tout est déjà rempli.
+> Astuce : la facture vient d'un devis, d'une commande ou d'une livraison ? Partez de cette pièce et cliquez sur [[Créer une facture]] : tout est déjà rempli.
 
 ## Brouillon ou validée ?
 | | Brouillon | Validée |

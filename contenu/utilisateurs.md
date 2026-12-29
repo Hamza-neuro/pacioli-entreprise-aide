@@ -2,7 +2,7 @@
 > Inviter vos collègues et choisir ce que chacun peut voir et faire.
 mots: équipe valider encaisser modèle sur mesure inviter droits permission rôle matrice administrateur désactiver accès
 
-!image utilisateurs-actions | Réglages → Utilisateurs
+!image utilisateurs | Réglages → Utilisateurs
 
 ## Ajouter un collègue
 !petit inviter | Un nouvel utilisateur
@@ -49,8 +49,6 @@ Modifier un rôle change les droits de toutes les personnes qui l'ont. Pour une 
 ## Questions fréquentes
 ? Un collègue ne voit pas un bouton
 Il n'a pas ce droit. Ouvrez sa fiche, ou son rôle, et cochez l'action sur l'écran concerné.
-? Mes utilisateurs actuels ont-ils perdu des droits ?
-Non. Chacun garde ce qu'il pouvait faire, jusqu'à ce que vous changiez ses droits.
 ? L'invitation n'est pas arrivée
 Demandez-lui de regarder ses indésirables. Sinon, définissez vous-même un mot de passe et transmettez-le-lui de vive voix.
 ? Je ne peux pas supprimer un rôle

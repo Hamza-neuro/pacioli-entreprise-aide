@@ -2,6 +2,8 @@
 > Créer ou importer vos clients, et tout savoir d'eux grâce à la fiche 360.
 mots: fiche client 360 import excel ice délai paiement contact
 
+Rendez-vous dans **Ventes → Clients**.
+
 !image clients | La liste des clients
 
 1. [[Nouveau client]] pour en ajouter un.

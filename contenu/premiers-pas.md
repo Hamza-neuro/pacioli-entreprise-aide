@@ -14,13 +14,14 @@ L'accès se fait sur invitation : l'administrateur de votre entreprise crée vot
 > Astuce : mot de passe oublié ? Cliquez sur **Mot de passe oublié ?** et indiquez votre e-mail : vous recevez un lien pour en choisir un nouveau.
 
 ## Se repérer
-!image reperes | Les cinq repères de l'écran
+!image reperes | Les six repères de l'écran
 
 1. **Le menu** : un domaine par ligne (Ventes, Achats, Stock…). Vous ne voyez que ce à quoi vous avez accès.
 2. **Les onglets** : les écrans du domaine ouvert. Ici, dans Ventes : Factures, Devis, Commandes clients…
 3. **La recherche** : pour aller droit au but.
-4. **Le centre d'aide** : cette page.
-5. **Votre compte** : votre nom et votre entreprise. C'est aussi là que l'on se déconnecte.
+4. **La cloche** : ce qui vient de se passer et vous concerne ([en savoir plus](notifications)).
+5. **Le centre d'aide** : cette page.
+6. **Votre compte** : votre nom et votre entreprise. C'est aussi là que l'on se déconnecte.
 
 ## Tout retrouver avec la recherche
 Appuyez sur ((Ctrl)) + ((K)) depuis n'importe quel écran, puis tapez quelques lettres : un client, un numéro de facture, un fournisseur, un article ou le nom d'un écran.
@@ -32,12 +33,11 @@ La recherche sert aussi à **créer** : tapez « nouvelle » et choisissez. Dép
 !petit recherche-creer | Créer une pièce sans passer par le menu
 
 ## Par où commencer ?
-Si votre espace est vide, suivez cet ordre :
+Suivez les leçons dans l'ordre. Elles prennent chacune une situation réelle, du premier réglage à l'arrivée d'un collègue.
 
-1. [Réglez votre entreprise](configurer) : identité, logo, coordonnées bancaires, numérotation.
-2. [Ajoutez vos clients](clients) et [vos articles](produits), un par un ou par import Excel.
-3. [Établissez votre première facture](factures).
-4. [Invitez vos collègues](utilisateurs).
+1. [Préparer votre espace](preparer)
+2. [Votre première facture](premiere-facture)
+3. [Enregistrer un paiement](enregistrer-paiement)
 
 ## Questions fréquentes
 ? Un écran décrit ici n'apparaît pas chez moi

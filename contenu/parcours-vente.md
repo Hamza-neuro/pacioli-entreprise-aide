@@ -1,4 +1,4 @@
-# Du devis à la facture
+# Les étapes d'une vente
 > La vue d'ensemble : quelles étapes suivre, et lesquelles vous pouvez sauter.
 mots: cycle vente étapes commande livraison enchaînement workflow
 
@@ -7,9 +7,9 @@ flux: Devis > Commande > Livraison (BL) > Facture > Encaissement
 À chaque étape, un bouton prépare la suivante : **vous ne ressaisissez rien**.
 
 | Étape | À quoi elle sert | Vous cliquez sur |
-| [Devis](devis) | Proposer un prix | [[Commande]] ou [[Facturer]] |
+| [Devis](devis) | Proposer un prix | [[Commande]] ou [[Créer une facture]] |
 | [Commande](commandes-livraisons) | Noter ce que le client a commandé et la date promise | [[Livrer]] |
-| [Livraison](commandes-livraisons) | Remettre la marchandise ; elle sort du stock | [[Facturer]] |
+| [Livraison](commandes-livraisons) | Remettre la marchandise ; elle sort du stock | [[Créer une facture]] |
 | [Facture](factures) | Demander le paiement | [[Encaisser]] |
 
 ## Aucune étape n'est obligatoire

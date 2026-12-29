@@ -6,8 +6,8 @@ Les pièces déposées ici sont transmises à **Neurocompta Comptabilité**, l'o
 
 !image pieces | Comptabilité → Dépôt de pièces
 
-1. Cliquez sur le type de pièce, puis choisissez un ou plusieurs fichiers : PDF ou image, 15 Mo au maximum. Les relevés bancaires se déposent en PDF.
-2. Sur une facture d'achat, [[Saisir]] ouvre la facture à remplir, avec le fichier déjà joint.
+1. Cliquez sur [[Déposer une pièce]], choisissez son type, puis un ou plusieurs fichiers : PDF ou image, 15 Mo au maximum. Les relevés bancaires se déposent en PDF.
+2. Sur une facture d'achat, [[Créer une facture]] ouvre la facture à remplir, avec le fichier déjà joint.
 
 ## Depuis votre téléphone
 Un ticket de restaurant, une facture papier ? Photographiez-les sur le moment.
